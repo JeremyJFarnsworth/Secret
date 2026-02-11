@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Valentine Card -->
+  <div class="container">
+    <h1>Will you be my Valentine?</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <!-- Success Message (hidden initially) -->
+  <div id="success-message">
+    <h1>Free This Saturday?</h1>
+    <p>Yes? No? you have my number, let me know.</p>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const container = document.querySelector(".container");
+    const successMessage = document.getElementById("success-message");
+
+    function positionButtons() {
+      const containerRect = container.getBoundingClientRect();
+      const buttonY = containerRect.height * 0.65;
+
+      const yesX = containerRect.width * 0.3 - yesButton.offsetWidth / 2;
+      const noX = containerRect.width * 0.7 - noButton.offsetWidth / 2;
+
+      yesButton.style.position = "absolute";
+      yesButton.style.left = `${yesX}px`;
+      yesButton.style.top = `${buttonY}px`;
+
+      noButton.style.left = `${noX}px`;
+      noButton.style.top = `${buttonY}px`;
+    }
+
+    window.addEventListener("load", positionButtons);
+    window.addEventListener("resize", positionButtons);
+
+    noButton.addEventListener("mouseover", () => {
+      setTimeout(() => {
+        const maxX = container.clientWidth - noButton.offsetWidth;
+        const maxY = container.clientHeight - noButton.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noButton.style.left = `${x}px`;
+        noButton.style.top = `${y}px`;
+      }, 250);
+    });
+
+    yesButton.addEventListener("click", () => {
+      container.style.display = "none";
+      successMessage.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>

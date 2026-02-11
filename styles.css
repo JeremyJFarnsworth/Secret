@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: #e5e5e5;
+}
+
+.container {
+  background: white;
+  padding: 60px 75px;          /* ~30% bigger */
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  position: relative;          /* IMPORTANT for button bounds */
+  min-width: 420px;
+  min-height: 260px;
+}
+
+h1 {
+  margin-bottom: 40px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+button {
+  font-size: 18px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.05);
+}
+
+#no {
+  background: #ccc;
+  position: absolute;
+}
+
+#success-message {
+  display: none;
+  text-align: center;
+  background: white;
+  padding: 60px 75px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  font-size: 20px;
+}
